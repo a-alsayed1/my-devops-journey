@@ -125,3 +125,6 @@ Vagrantfile.local
 *.sublime-project
 *.sublime-workspace
 .editorconfig
+
+# Real Bandit passwords, keep private
+01-linux/labs/bandit-solutions.md
