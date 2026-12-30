@@ -59,7 +59,11 @@ dig +short akramibrahim.uk        # on my Mac
 
 ## What went wrong
 
-The page wouldn't load in Brave, but it worked in Safari. I was shown how to use `curl` to check that the server was fine, which pointed to the browser.
+The page wouldn't load in Brave.
+
+I remembered from the troubleshooting lesson to check my own side first, including the browser, before anything else. This led me to try a different tab and a different browser, and the page worked in Safari.
+
+I was also shown how to use `curl` to check that the server was fine, which pointed to the browser.
 
 ## How it fits together
 
