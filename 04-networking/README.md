@@ -1,58 +1,11 @@
-# 04 - Networking
+# Networking
 
-Understanding networking is crucial for debugging, security, and infrastructure design.
+What I learned about how computers find and talk to each other.
 
-## What You'll Learn
+## Project
 
-- OSI model and TCP/IP
-- IP addressing and subnets (CIDR)
-- DNS and how domain resolution works
-- HTTP/HTTPS and TLS
-- Load balancers and reverse proxies
-- Firewalls and security groups
-- Common ports and protocols
+[Web server on AWS with my own domain](projects/domain-ec2-nginx): an Ubuntu EC2 server running NGINX, with firewall rules and a DNS A record pointing my domain to it. This was a guided project, and I'm rebuilding it on my own next.
 
-## Folder Structure
+## Notes
 
-```
-04-networking/
-├── notes/       # Your notes from lessons
-├── labs/        # Completed lab exercises
-└── projects/    # Hands-on projects
-```
-
-## Suggested Projects
-
-- [ ] Set up a local DNS server
-- [ ] Configure nginx as a reverse proxy
-- [ ] Create a subnet calculator script
-- [ ] Analyse traffic with tcpdump/Wireshark
-
-## Key Concepts
-
-| Port | Protocol | Use |
-|------|----------|-----|
-| 22 | SSH | Secure shell |
-| 80 | HTTP | Web traffic |
-| 443 | HTTPS | Secure web traffic |
-| 53 | DNS | Domain resolution |
-| 3306 | MySQL | Database |
-| 5432 | PostgreSQL | Database |
-| 6379 | Redis | Cache |
-
-## Useful Commands
-
-```bash
-ping <host>           # Test connectivity
-curl -v <url>         # HTTP request with details
-dig <domain>          # DNS lookup
-nslookup <domain>     # DNS lookup
-netstat -tuln         # Show listening ports
-ss -tuln              # Show listening ports (modern)
-traceroute <host>     # Trace network path
-```
-
-## Resources
-
-- [Subnet Calculator](https://www.subnet-calculator.com/)
-- [DNS Explained](https://howdns.works/)
+[Networking notes](notes/networking-notes.md): IP addresses, ports, DNS, the OSI model, routing, subnetting, NAT and troubleshooting commands.
