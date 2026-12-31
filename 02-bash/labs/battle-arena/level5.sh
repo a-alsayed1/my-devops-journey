@@ -1,7 +1,7 @@
 #!/bin/bash
 # Level 5: The Boss Battle
 
-# 1. Make the Battlefield folder
+# 1. Make the Archive and Battlefield folders
 mkdir -p Archive
 mkdir -p Battlefield
 cd Battlefield
@@ -11,7 +11,7 @@ touch sorcerer.txt
 touch rogue.txt
 # 3. If knight.txt exists, move it to Archive
 if [ -f "knight.txt" ]; then
-mv knight.txt ../Archive
+  mv knight.txt ../Archive
 fi
 # 4. List both folders
 ls -l

@@ -128,3 +128,6 @@ Vagrantfile.local
 
 # Real Bandit passwords, keep private
 01-linux/labs/bandit-solutions.md
+
+# Practice log files needed by level 8
+!02-bash/labs/battle-arena/logs/*.log

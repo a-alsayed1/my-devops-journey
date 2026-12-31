@@ -1,6 +1,9 @@
 #!/bin/bash
 # Level 8: Multi-File Searcher
-# Finds which .log files contain a word
-grep -l "ERROR" logs/*.log
-# grep -l "$1" logs/*.log searches for word inputed by user
-grep -l "$1" logs/*.log
+# Finds which .log files contain the word you type
+# Example: bash level8.sh ERROR
+if [ "$#" -eq 0 ]; then
+  echo "No word provided"
+else
+  grep -l "$1" logs/*.log
+fi
