@@ -1,113 +1,45 @@
-# DevOps Learning Journey
+# My DevOps Journey
 
-Your personal repository for tracking progress through the CoderCo DevOps curriculum.
+I'm Akram, and I'm training as a DevOps engineer with [CoderCo](https://www.skool.com/coderco). This is where I keep my projects, labs and notes, including what went wrong and how I fixed it.
 
-## Quick Start
+[LinkedIn](https://www.linkedin.com/in/akram-ibrahimuk)
 
-1. Click **"Use this template"** then **"Create a new repository"**
-2. Clone your new repo locally
-3. Start learning and commit your progress
+## Featured work
 
-![UseTemplate](./images/UseTemplate.png)
+### [Web server on AWS with my own domain](04-networking/projects/domain-ec2-nginx)
 
-![CreateRepo](./images/Createrepo.png)
+An Ubuntu EC2 server running NGINX, with firewall rules and a DNS A record pointing my domain to it. This was a guided project, and I'm rebuilding it on my own next.
 
-## Repository Structure
+**Used:** AWS EC2, NGINX, DNS, Cloudflare, SSH
 
-```
-devops-learning/
-├── 01-linux/           # Linux Fundamentals
-├── 02-bash/            # Bash Scripting
-├── 03-git/             # Version Control
-├── 04-networking/      # How the Internet Works
-├── 05-docker/          # Containers
-├── 06-aws/             # Cloud (AWS)
-├── 07-terraform/       # Infrastructure as Code
-├── 08-cicd/            # CI/CD Pipelines
-├── 09-kubernetes/      # Container Orchestration
-└── challenges/         # Extra Challenges
-```
+### [OverTheWire Bandit write-up](01-linux/labs/bandit-writeup.md)
 
-Each module contains:
-- **notes/** – Your personal notes and summaries
-- **labs/** – Completed lab exercises
-- **projects/** – Hands-on projects
+How I solved the first 12 levels of a Linux command line game, with each command explained. Passwords are hidden, as the game asks.
 
-## Progress Tracker
+**Used:** Linux, SSH, `grep`, `find`, `sort`, `tr`
 
-| Module | Status | Notes | Labs | Projects |
-|--------|--------|-------|------|----------|
-| 01 - Linux | Not Started | 0/0 | 0/0 | 0/0 |
-| 02 - Bash | Not Started | 0/0 | 0/0 | 0/0 |
-| 03 - Git | Not Started | 0/0 | 0/0 | 0/0 |
-| 04 - Networking | Not Started | 0/0 | 0/0 | 0/0 |
-| 05 - Docker | Not Started | 0/0 | 0/0 | 0/0 |
-| 06 - AWS | Not Started | 0/0 | 0/0 | 0/0 |
-| 07 - Terraform | Not Started | 0/0 | 0/0 | 0/0 |
-| 08 - CI/CD | Not Started | 0/0 | 0/0 | 0/0 |
-| 09 - Kubernetes | Not Started | 0/0 | 0/0 | 0/0 |
+### [Bash scripts](02-bash/labs/battle-arena)
 
-Update this table as you progress.
+Short scripts from CoderCo's Battle Arena, covering loops, conditions, arguments and searching through files.
 
-## How to Use This Repo
+**Used:** Bash
 
-### Taking Notes
+## Progress
 
-After each lesson, create a note:
+| Module | Status |
+|---|---|
+| [Linux](01-linux) | Done |
+| [Bash](02-bash) | Done |
+| [Git](03-git) | Done |
+| [Networking](04-networking) | Done |
+| [Docker](05-docker) | In progress |
+| AWS | Not started |
+| Terraform | Not started |
+| CI/CD | Not started |
+| Kubernetes | Not started |
 
-```bash
-touch 01-linux/notes/file-permissions.md
-```
+## How it's organised
 
-Write in your own words – this helps you remember.
+Each module has its own folder, with `notes`, `labs` and `projects` inside.
 
-### Completing Labs
-
-Document what you did and what you learned:
-
-```bash
-touch 01-linux/labs/lab01-basic-commands.md
-```
-
-Include commands, outputs, and any errors you hit.
-
-### Building Projects
-
-Create a folder with your code and a README:
-
-```
-01-linux/projects/backup-script/
-├── backup.sh
-└── README.md
-```
-
-## Best Practices
-
-**Commit often** – After each lesson, lab, or meaningful progress.
-
-**Write good commit messages:**
-
-```bash
-# Bad
-git commit -m "updates"
-
-# Good
-git commit -m "Add notes on Linux file permissions"
-```
-
-**Stay organised** – Put files in the right folders.
-
-**Share your progress** – Post on LinkedIn, tag @CoderCo!
-
-## Useful Links
-
-- [CoderCo Community](https://www.skool.com/coderco)
-- [CoderCo Dotfiles](https://github.com/coderco-learning/dotfiles)
-
-## License
-
-MIT – Use this template however you like.
-
----
-
-Questions? Ask in the CoderCo community.
+The folder structure comes from CoderCo's course template.
