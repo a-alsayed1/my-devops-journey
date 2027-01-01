@@ -89,3 +89,93 @@ CMD ["python", "app.py"]
 ```
 
 It packs my Flask website with everything it needs, so it can run on any computer that has Docker.
+
+## Docker networking
+
+- Lets containers talk to each other
+- **Bridge:** the default. Containers can talk, but are separate from my Mac.
+- **Host:** uses the computer's own network directly
+- **None:** no network at all
+- On a network I've made myself, containers find each other **by name**
+
+| Command | What it does |
+|---|---|
+| `docker network create my-custom-network` | Makes a network |
+| `docker network ls` | Lists networks |
+| `docker run --name mydb --network my-custom-network ...` | Names a container and puts it on that network |
+| `docker run -e NAME=value ...` | Passes in a setting, such as a password |
+
+## Fixing problems
+
+- `docker logs <name>` shows what a container has been saying, including errors
+- **500:** the website itself has a problem, so check the logs
+- **Unknown server host 'mydb':** nothing with that name is running on the network, or the names don't match
+
+## Docker Compose
+
+- Runs several containers from one file, `docker-compose.yml`
+- Run it from the folder the file is in
+- Makes the network for me
+- The service name in the file must match the name in my code
+- `build: .` makes the image from my Dockerfile. `image:` uses a ready-made one.
+- `depends_on` sets which one starts first
+- Spacing matters in YAML: use two spaces, not tabs
+
+| Command | What it does |
+|---|---|
+| `docker compose up -d` | Starts everything in the background |
+| `docker compose up -d --build` | The same, but builds my image again first |
+| `docker compose ps` | Shows what's running |
+| `docker compose logs web` | Shows the logs for one service |
+| `docker compose down` | Stops and removes everything |
+
+## Registries
+
+- **Registry:** where images are stored online
+- **Push** sends an image up. **Pull** brings it down.
+- **Docker Hub:** public, so anyone can download from it
+- **Amazon ECR:** Amazon's registry. Mine was private, so you have to log in first.
+- **Tag:** the version label on an image, such as `v1`
+
+| Command | What it does |
+|---|---|
+| `docker login` | Logs in to Docker Hub |
+| `docker tag old-name new-name:v1` | Gives an image another name. It doesn't make a second copy. |
+| `docker push username/flask-mysql:v1` | Uploads it |
+| `docker pull username/flask-mysql:v1` | Downloads it |
+
+- For ECR, the image name starts with the registry address. AWS shows the exact commands under **View push commands**.
+- If two containers can't find each other, check they're on the same network
+
+## Tidying up
+
+| Command | What it does |
+|---|---|
+| `docker images` | Lists images and their sizes |
+| `docker inspect <ID>` | Shows all the details of an image or container |
+| `docker rm <name>` | Deletes a stopped container |
+| `docker rm -f <name>` | Deletes a container even if it's running |
+| `docker rmi <image>` | Deletes an image |
+| `docker system prune` | Deletes stopped containers, unused networks, unnamed images and unused build cache |
+
+- `rm` is for containers, `rmi` is for images
+- Order: stop the container, delete it, then delete the image
+
+## Multi-stage builds
+
+- Two `FROM` lines in one Dockerfile
+- **Stage 1** installs the heavy tools and builds everything
+- **Stage 2** starts clean and copies over only what the app needs
+- `AS build` names the first stage, and `COPY --from=build` takes files from it
+- Smaller images are quicker to push, pull and deploy
+
+| My Flask and MySQL image | Size on disk |
+|---|---|
+| Original | 674 MB |
+| Multi-stage | 263 MB |
+
+## Container orchestration
+
+- Automatically running, fixing and scaling lots of containers across many servers
+- **Kubernetes:** the most widely used tool
+- **Docker Swarm:** Docker's own, simpler version
