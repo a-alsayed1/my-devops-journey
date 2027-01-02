@@ -12,6 +12,12 @@ An Ubuntu EC2 server running NGINX, with firewall rules and a DNS A record point
 
 **Used:** AWS EC2, NGINX, DNS, Cloudflare, SSH
 
+### [Visitor counter in Docker](05-docker/projects/flask-redis)
+
+A Flask website that counts its visits, with Redis storing the number and NGINX sharing visitors between three copies. This was a guided project.
+
+**Used:** Docker, Docker Compose, Flask, Redis, NGINX
+
 ### [OverTheWire Bandit write-up](01-linux/labs/bandit-writeup.md)
 
 How I solved the first 12 levels of a Linux command line game, with each command explained. Passwords are hidden, as the game asks.

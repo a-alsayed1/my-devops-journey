@@ -179,3 +179,32 @@ It packs my Flask website with everything it needs, so it can run on any compute
 - Automatically running, fixing and scaling lots of containers across many servers
 - **Kubernetes:** the most widely used tool
 - **Docker Swarm:** Docker's own, simpler version
+- **Scaling:** running more or fewer copies to match how busy it is
+- **High availability:** the app stays up even when part of it fails
+
+## Volumes
+
+- Containers are **ephemeral** (temporary), so their data goes when they're deleted
+- A **volume** is **persistent**: it's kept outside the container, so the data stays
+- `redis-data:/data` means storage called `redis-data`, plugged into the `/data` folder in the container
+
+| Command | What it does |
+|---|---|
+| `docker volume ls` | Lists volumes |
+| `docker compose down` | Deletes the containers but keeps the volume |
+| `docker compose down -v` | Deletes the volume as well |
+
+## Environment variables
+
+- Settings kept outside the code, so the code doesn't have to change
+- `os.getenv('REDIS_HOST', 'redis')` looks for the setting, and uses `redis` if there isn't one
+- Real passwords go in a `.env` file that's listed in `.gitignore`
+
+## Load balancing
+
+- Only one container can use a port on my Mac, so three copies all asking for 5002 clash
+- `ports` opens a port to my Mac. `expose` only notes the port that other containers use.
+- **Load balancer:** sits in front and shares visitors between the copies. I used NGINX.
+- **Round robin:** the copies take turns
+- `docker compose up -d --build --scale web=3` starts three copies of `web`
+- After changing the code or the Dockerfile, use `--build`, or the old version may run
